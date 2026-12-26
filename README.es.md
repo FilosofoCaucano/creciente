@@ -1,4 +1,4 @@
-[![Creciente: el mapa, con la tierra del Valle del Cauca donde ya llegó el agua](web/portada.jpg)](https://filosofocaucano.github.io/creciente/?lang=es)
+[![Creciente: el mapa, con la tierra del Valle del Cauca donde ya llegó el agua](docs/portada-es.jpg)](https://filosofocaucano.github.io/creciente/?lang=es)
 
 # Creciente
 
@@ -18,7 +18,7 @@ la tabla completa.
 
 Toca cualquier punto del mapa para ver en qué años le llegó el agua y comparar el camino de siempre con el otro:
 
-[![Un punto cerca de Cartago: el camino de siempre a Ansermanuevo queda bajo el agua y toca ir a Cartago](docs/ruta.jpg)](https://filosofocaucano.github.io/creciente/?lang=es&vista=viaje&punto=-75.96500,4.73800)
+[![Un punto cerca de Cartago: el camino de siempre a Ansermanuevo queda bajo el agua y toca ir a Cartago](docs/ruta-es.jpg)](https://filosofocaucano.github.io/creciente/?lang=es&vista=viaje&punto=-75.96500,4.73800)
 
 ## Qué hay adentro
 
