@@ -99,7 +99,7 @@ def armar(letra_titulo: str, letra_texto: str) -> QgsProject:
     municipios = capa("municipios", "Municipio", QgsFillSymbol.createSimple(
         {"color": TIERRA, "outline_color": "#9C937C", "outline_width": "0.15"}))
     rotular(municipios, "replace(replace(\"nombre\", ' De ', ' de '), ' Del ', ' del ')",
-            letra(letra_texto, 6.5, halo=True), expresion=True)
+            letra(letra_texto, 7.5, halo=True), expresion=True)
 
     agua = capa("agua", "Veces que se inundó")
     agua.setRenderer(QgsCategorizedSymbolRenderer("veces", [
@@ -111,7 +111,7 @@ def armar(letra_titulo: str, letra_texto: str) -> QgsProject:
     sedes = capa("sedes", "Sede educativa donde ya llegó el agua", QgsMarkerSymbol.createSimple(
         {"name": "circle", "color": "#E2B23C", "outline_color": TINTA, "outline_width": "0.12", "size": "1.1"}), "eventos <> ''")
     hospitales = capa("hospitales", "Hospital con urgencias", QgsMarkerSymbol.createSimple(
-        {"name": "cross_fill", "color": "#B3261E", "outline_color": "#FFFFFF", "outline_width": "0.25", "size": "2.5"}))
+        {"name": "cross_fill", "color": "#B3261E", "outline_color": "#FFFFFF", "outline_width": "0.1", "size": "3.2"}))
 
     proyecto.addMapLayers([municipios, agua, vias, sedes, hospitales])
     raiz = proyecto.layerTreeRoot()
@@ -176,16 +176,16 @@ def imprimir(proyecto, capas, caja, letra_titulo, letra_texto) -> None:
     leyenda.setLinkedMap(mapa)
     leyenda.setAutoUpdateModel(False)
     grupo = leyenda.model().rootGroup()
-    for c in list(grupo.findLayers()):
-        if c.name() in ("Municipio", "Vía cerrada con el agua de 2011"):
-            grupo.removeLayer(c.layer())
+    grupo.removeAllChildren()
+    for c in (capas[2], capas[1], capas[0]):  # agua, sedes y hospitales; los municipios se explican solos
+        grupo.addLayer(c)
     for estilo, formato in ((Qgis.LegendComponent.Subgroup, letra(letra_texto, 11, negrita=True)),
                             (Qgis.LegendComponent.SymbolLabel, letra(letra_texto, 10.5))):
         s = QgsLegendStyle(leyenda.style(estilo))
         s.setTextFormat(formato)
         leyenda.setStyle(estilo, s)
     leyenda.setBackgroundEnabled(False)
-    poner(leyenda, 10, 300, 90, 60)
+    poner(leyenda, 10, 88, 90, 60)
 
     barra = QgsLayoutItemScaleBar(hoja)
     barra.setStyle("Line Ticks Up")
@@ -204,7 +204,7 @@ def imprimir(proyecto, capas, caja, letra_titulo, letra_texto) -> None:
     norte.setSvgFillColor(QColor(TINTA))
     norte.setNorthMode(QgsLayoutItemPicture.NorthMode.GridNorth)
     norte.setLinkedMap(mapa)
-    poner(norte, 270, 60, 12, 16)
+    poner(norte, 272, 14, 9, 13)
 
     texto("Fuentes: IDEAM (áreas inundadas), DANE (municipios y sedes educativas), MinSalud REPS y © colaboradores de OpenStreetMap "
           "(hospitales). El agua está interpretada a escala 1:100.000: su borde puede estar corrido unos 50 metros. No es un pronóstico "
