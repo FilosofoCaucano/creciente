@@ -110,7 +110,7 @@ create table via_mojada (
 create table celda (
   id bigint primary key,
   municipio char(5) not null references municipio,
-  habitantes real not null,
+  habitantes double precision not null,  -- con «real», la suma cambia según el orden de las filas
   nodo_id bigint,
   metros_a_via real,
   geom geometry(Point, 9377) not null

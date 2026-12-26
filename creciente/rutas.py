@@ -66,7 +66,7 @@ def aristas_abiertas(con: psycopg.Connection, evento: int | None, margen: float 
 
 
 def hospitales_en_la_red(con: psycopg.Connection) -> dict[int, str]:
-    return dict(con.execute("select nodo, min(codigo) from llegada group by 1").fetchall())
+    return dict(con.execute("select nodo, min(codigo) from llegada group by 1 order by 1").fetchall())
 
 
 def calcular_acceso(con: psycopg.Connection, eventos: Iterable[int]) -> None:

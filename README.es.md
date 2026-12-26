@@ -40,6 +40,9 @@ bash tests/traer_datos.sh   # los archivos del mapa, 35 MB
 docker compose up           # API en http://localhost:8000/docs y página en http://localhost:8080
 ```
 
+**En QGIS:** pon [`creciente.gpkg`](https://github.com/FilosofoCaucano/creciente/releases/latest/download/creciente.gpkg)
+en la carpeta `qgis` y abre `qgis/creciente.qgz`. Trae [un mapa A3 listo para imprimir](docs/mapa.pdf).
+
 Para repetir el análisis completo hacen falta GDAL y osmium-tool (los dos están en conda-forge):
 
 ```bash

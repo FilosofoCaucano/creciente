@@ -69,6 +69,9 @@ curl "http://localhost:8000/punto?lon=-76.24&lat=4.085"
 The collections follow the style of OGC API - Features, so QGIS opens them from *Layer → Add WFS / OGC API Features*
 with `http://localhost:8000`.
 
+**In QGIS:** put [`creciente.gpkg`](https://github.com/FilosofoCaucano/creciente/releases/latest/download/creciente.gpkg)
+in the `qgis` folder and open `qgis/creciente.qgz`. It comes with [an A3 map ready to print](docs/mapa.pdf).
+
 To repeat the whole analysis you need GDAL and osmium-tool (both on conda-forge), 1.5 GB of disk and about five
 minutes after the downloads:
 

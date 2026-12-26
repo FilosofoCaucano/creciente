@@ -145,7 +145,7 @@ def exportar_red(con: psycopg.Connection, destino: Path) -> None:
     puntos = {n: (x, y) for n, x, y in con.execute("""
         select id, round(st_x(g) * 1e5)::int, round(st_y(g) * 1e5)::int
         from (select id, st_transform(geom, 4326) as g from nodo) t""") if n in hacen_falta}
-    orden = sorted(puntos, key=lambda n: (puntos[n][1] // 500, puntos[n][0]))
+    orden = sorted(puntos, key=lambda n: (puntos[n][1] // 500, puntos[n][0], n))
     indice = {n: i for i, n in enumerate(orden)}
 
     xy = np.array([puntos[n] for n in orden], dtype=np.int64)
