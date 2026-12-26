@@ -17,4 +17,5 @@ for coleccion, minimo in (("municipios", 42), ("hospitales", 69), ("sedes", 3000
     print(coleccion, n, capa.crs().authid(), [c.name() for c in capa.fields()])
     if n < minimo:
         sys.exit(f"«{coleccion}» trajo {n} elementos y debía traer por lo menos {minimo}")
+    del capa  # QGIS se cae si al cerrar todavía queda una capa abierta
 app.exitQgis()

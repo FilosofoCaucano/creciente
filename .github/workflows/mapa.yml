@@ -1,7 +1,7 @@
 name: Mapa de QGIS
 # Arma el proyecto y el mapa A3 con QGIS de verdad, y comprueba que QGIS sepa leer la API.
 on:
-  push: { branches: [main], paths: ["qgis/**", "api/**", ".github/workflows/mapa.yml"] }
+  push: { branches: [main], paths: ["qgis/*.py", "api/**", "tests/qgis_lee_la_api.py", ".github/workflows/mapa.yml"] }
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
