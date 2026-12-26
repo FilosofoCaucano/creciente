@@ -1,10 +1,10 @@
-[![Creciente: el mapa, con la tierra del Valle del Cauca donde ya llegó el agua](docs/portada-es.jpg)](https://filosofocaucano.github.io/creciente/?lang=es)
+[![Creciente: una maqueta de un río crecido sobre la carretera, con el hospital al otro lado](docs/cover.jpg)](https://filosofocaucano.github.io/creciente/?lang=es)
 
 # Creciente
 
 **Si el agua vuelve hasta donde ya llegó, ¿qué queda debajo y quién se queda sin camino al hospital?**
 
-**[Abrir el mapa](https://filosofocaucano.github.io/creciente/?lang=es)** · [Read it in English](README.md) · [Abrir em português](https://filosofocaucano.github.io/creciente/?lang=pt)
+**[Abrir el mapa](https://filosofocaucano.github.io/creciente/?lang=es)** · [La historia, con imágenes](https://main.dvp96gnnlun1.amplifyapp.com/proyectos/creciente.html) · [Read it in English](README.md) · [Abrir em português](https://filosofocaucano.github.io/creciente/?lang=pt)
 
 Creciente pone la huella del agua de seis temporadas de La Niña (de 1988 a 2022, según las imágenes de satélite que
 interpretó el IDEAM) sobre el Valle del Cauca de hoy: su gente, sus colegios y todas las vías de OpenStreetMap. Después
@@ -15,6 +15,8 @@ Con el agua de 2011 en las vías de hoy, unas **89.000 personas** tardarían al 
 dónde pasar en carro. El rango honesto va de 43.000 a 98.000, porque el mapa del agua está dibujado a escala 1:100.000 y
 el resultado depende de unas pocas vías clave. La página lo dice al lado de la cifra y [el método](docs/metodo.md) trae
 la tabla completa.
+
+[![El mapa: la tierra que cubrió el agua en 2011, a lo largo del río Cauca](docs/portada-es.jpg)](https://filosofocaucano.github.io/creciente/?lang=es)
 
 Toca cualquier punto del mapa para ver en qué años le llegó el agua y comparar el camino de siempre con el otro:
 

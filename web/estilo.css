@@ -89,6 +89,8 @@ dialog p + p { margin-top: 8px; }
 dialog ul { margin: 6px 0 14px; padding-left: 20px; display: grid; gap: 5px; }
 .cerrar { position: absolute; right: 18px; top: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-size: 1.7rem; line-height: 1; }
 
+/* En ventanas medianas los créditos del mapa no caben al lado de la leyenda: ella sube. */
+@media (max-width: 1080px) { .leyenda { bottom: 46px; } }
 @media (max-width: 800px) {
   .todo { display: flex; flex-direction: column-reverse; height: auto; }
   .mapa { height: 58dvh; position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--linea); }

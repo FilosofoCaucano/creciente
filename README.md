@@ -1,4 +1,4 @@
-[![Creciente: the web map, showing where the water has already reached in Valle del Cauca](web/portada.jpg)](https://filosofocaucano.github.io/creciente/?lang=en)
+[![Creciente: a low-poly model of a river over the road, with the hospital on the other side](docs/cover.jpg)](https://filosofocaucano.github.io/creciente/?lang=en)
 
 # Creciente
 
@@ -8,7 +8,10 @@
 
 **If the water comes back to where it has already been, what ends up under it, and who loses the road to the hospital?**
 
-**[Open the map](https://filosofocaucano.github.io/creciente/?lang=en)** · [Léelo en español](README.es.md) · [Abrir em português](https://filosofocaucano.github.io/creciente/?lang=pt)
+**[Open the map](https://filosofocaucano.github.io/creciente/?lang=en)** · [The story, with pictures](https://main.dvp96gnnlun1.amplifyapp.com/projects/creciente.html) · [Léelo en español](README.es.md)
+
+> **Português:** se a água voltar até onde já chegou, o que fica embaixo e quem perde o caminho para o hospital? Um mapa do Valle del Cauca,
+> na Colômbia, com seis inundações reais. **[Abrir o mapa em português](https://filosofocaucano.github.io/creciente/?lang=pt)** · [A história do projeto](https://main.dvp96gnnlun1.amplifyapp.com/projetos/creciente.html)
 
 Creciente overlays the footprint of six La Niña flood seasons (1988 to 2022, mapped from satellite images by IDEAM,
 Colombia's weather agency) on today's Valle del Cauca: its people, its schools and every road in OpenStreetMap. Then it
@@ -18,6 +21,8 @@ an emergency room.
 With the 2011 water on today's roads, about **89,000 people** would need at least five more minutes or would have no way
 through by car. The honest range is 43,000 to 98,000, because the flood map is drawn at 1:100,000 and the result hangs
 on a few key roads. The page says so next to the figure, and [the method](docs/metodo.md) shows the whole table.
+
+[![The web map: the land the water covered in 2011, along the Cauca river](web/portada.jpg)](https://filosofocaucano.github.io/creciente/?lang=en)
 
 Tap any point on the map to see which years the water reached it and to compare the normal route with the flooded one:
 

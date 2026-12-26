@@ -54,6 +54,12 @@ def probar(navegador, base: str) -> None:
     assert not errores, errores
     pagina.close()
 
+    # En una ventana mediana los créditos no tapan la leyenda.
+    pagina, errores = abrir(navegador, f"{base}?lang=en", 960, 540)
+    leyenda, creditos = (pagina.locator(s).bounding_box() for s in ("#leyenda", ".maplibregl-ctrl-attrib"))
+    assert leyenda["y"] + leyenda["height"] <= creditos["y"] or leyenda["x"] + leyenda["width"] <= creditos["x"]
+    pagina.close()
+
     # En un celular nada se sale de la pantalla.
     pagina, errores = abrir(navegador, f"{base}?lang=pt", 360, 740)
     assert pagina.evaluate("document.documentElement.scrollWidth") <= 360
