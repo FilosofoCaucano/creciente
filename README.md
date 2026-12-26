@@ -23,6 +23,13 @@ Tap any point on the map to see which years the water reached it and to compare 
 
 [![A point near Cartago: the usual route to Ansermanuevo is under water, so the trip goes to Cartago instead](docs/ruta.jpg)](https://filosofocaucano.github.io/creciente/?lang=en&vista=viaje&punto=-75.96500,4.73800)
 
+<a href="docs/mapa.pdf"><img src="docs/mapa.png" width="300" align="right" alt="A3 map made in QGIS: how many times each piece of land in Valle del Cauca has flooded"></a>
+
+There is also a printed version: an A3 map made in QGIS, ready to download as [a PDF](docs/mapa.pdf). GitHub Actions
+rebuilds the map and its QGIS project with a script, so the map on paper and the map on the web always share the data.
+
+<br clear="right">
+
 ## How it works
 
 ```mermaid
@@ -70,7 +77,7 @@ The collections follow the style of OGC API - Features, so QGIS opens them from 
 with `http://localhost:8000`.
 
 **In QGIS:** put [`creciente.gpkg`](https://github.com/FilosofoCaucano/creciente/releases/latest/download/creciente.gpkg)
-in the `qgis` folder and open `qgis/creciente.qgz`. It comes with [an A3 map ready to print](docs/mapa.pdf).
+in the `qgis` folder and open `qgis/creciente.qgz`. The print layout is inside.
 
 To repeat the whole analysis you need GDAL and osmium-tool (both on conda-forge), 1.5 GB of disk and about five
 minutes after the downloads:

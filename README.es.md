@@ -20,6 +20,13 @@ Toca cualquier punto del mapa para ver en qué años le llegó el agua y compara
 
 [![Un punto cerca de Cartago: el camino de siempre a Ansermanuevo queda bajo el agua y toca ir a Cartago](docs/ruta-es.jpg)](https://filosofocaucano.github.io/creciente/?lang=es&vista=viaje&punto=-75.96500,4.73800)
 
+<a href="docs/mapa.pdf"><img src="docs/mapa.png" width="300" align="right" alt="Mapa A3 hecho en QGIS: cuántas veces se inundó cada pedazo de tierra del Valle del Cauca"></a>
+
+También hay una versión para imprimir: un mapa A3 hecho en QGIS, que se baja como [PDF](docs/mapa.pdf). GitHub Actions
+arma el mapa y su proyecto de QGIS con un script, así que el mapa en papel y el de la página usan los mismos datos.
+
+<br clear="right">
+
 ## Qué hay adentro
 
 | Carpeta | Qué tiene |
@@ -41,7 +48,7 @@ docker compose up           # API en http://localhost:8000/docs y página en htt
 ```
 
 **En QGIS:** pon [`creciente.gpkg`](https://github.com/FilosofoCaucano/creciente/releases/latest/download/creciente.gpkg)
-en la carpeta `qgis` y abre `qgis/creciente.qgz`. Trae [un mapa A3 listo para imprimir](docs/mapa.pdf).
+en la carpeta `qgis` y abre `qgis/creciente.qgz`. La composición para imprimir viene adentro.
 
 Para repetir el análisis completo hacen falta GDAL y osmium-tool (los dos están en conda-forge):
 
