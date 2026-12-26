@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const nodo = (tipo, clase, contenido) => { const e = document.createElement(tipo); if (clase) e.className = clase; if (contenido != null) e.textContent = contenido; return e; };
 const BUENAVENTURA = '76109';
 const RIO = [[-76.62, 3.2], [-75.88, 4.93]]; // el valle del río Cauca, que es donde pasa casi todo
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, celular = matchMedia('(max-width: 800px)');
 
 const cifras = await (await fetch('datos/cifras.json')).json();
 const municipios = new Map(cifras.municipios.map(m => [m.codigo, m]));
@@ -181,7 +181,7 @@ function abrirMapa() {
   mapa.on('load', () => {
     listo = true;
     // En un celular los créditos abiertos tapan la leyenda: quedan en el botón (i).
-    if (matchMedia('(max-width: 800px)').matches) document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+    if (celular.matches) document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
     pintarMapa();
     if (estado.punto) mirarPunto(estado.punto);
     else if (estado.municipio) volar();
@@ -241,15 +241,18 @@ async function mirarPunto(punto) {
   const adentro = mapa.queryRenderedFeatures(pixel, { layers: ['consulta'] })[0]?.properties.eventos ?? '';
   const fuera = !mapa.queryRenderedFeatures(pixel, { layers: ['dentro'] }).length;
   estado.hallazgo = { adentro, normal, agua, cambia, fuera, lejos: metros > 2000 };
-  if (fuera) mapa.getSource('ruta').setData({ type: 'FeatureCollection', features: [] });
-  else if (normal) {
-    const caja = new maplibregl.LngLatBounds(punto, punto);
-    for (const r of [normal, cambia ? agua : null]) r?.puntos.forEach(p => caja.extend(p));
-    mapa.fitBounds(caja, { padding: 60, maxZoom: 15, duration: quieto ? 0 : 900 });
-  }
   pintarPunto();
   history.replaceState(null, '', direccion());
-  if (matchMedia('(max-width: 800px)').matches) $('aqui').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'nearest' });
+  let tapado = 0; // en un celular la ficha sube y cubre la parte de abajo del mapa
+  if (celular.matches) {
+    $('aqui').scrollIntoView({ block: 'nearest' });
+    tapado = Math.max(0, $('mapa').getBoundingClientRect().bottom - $('panel').getBoundingClientRect().top);
+  }
+  if (fuera) return mapa.getSource('ruta').setData({ type: 'FeatureCollection', features: [] });
+  if (!normal) return;
+  const caja = new maplibregl.LngLatBounds(punto, punto);
+  for (const r of [normal, cambia ? agua : null]) r?.puntos.forEach(p => caja.extend(p));
+  mapa.fitBounds(caja, { padding: { top: 60, left: 50, right: 60, bottom: 50 + tapado }, maxZoom: 15, duration: quieto ? 0 : 900 });
 }
 
 function pintarPunto() {
