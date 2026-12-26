@@ -1,0 +1,26 @@
+name: Página
+on:
+  push: { branches: [main], paths: ["web/**", "tests/navegador.py", "tests/servidor.mjs", ".github/workflows/pagina.yml"] }
+  release: { types: [published] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pagina, cancel-in-progress: false }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.sitio.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - run: bash tests/traer_datos.sh
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - name: Usarla en un navegador antes de publicarla
+        run: |
+          pip install -q playwright && playwright install --with-deps chromium
+          node tests/servidor.mjs web 8080 &
+          python tests/navegador.py http://localhost:8080/
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: web }
+      - id: sitio
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,36 @@
+# docker compose up  ->  la base ya analizada, la API en http://localhost:8000/docs y la página en http://localhost:8080
+name: creciente
+services:
+  base:
+    image: pgrouting/pgrouting:17-3.7-4.0.3
+    environment: { POSTGRES_USER: creciente, POSTGRES_PASSWORD: creciente, POSTGRES_DB: creciente }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["datos:/var/lib/postgresql/data"]
+    shm_size: 256mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U creciente -h 127.0.0.1"]
+      interval: 3s
+      retries: 40
+
+  # Trae la base ya calculada de la última versión publicada, una sola vez.
+  datos:
+    image: pgrouting/pgrouting:17-3.7-4.0.3
+    depends_on: { base: { condition: service_healthy } }
+    environment: { PGHOST: base, PGUSER: creciente, PGPASSWORD: creciente, PGDATABASE: creciente }
+    volumes: ["./docker/restaurar.sh:/restaurar.sh:ro", "./sql:/sql:ro", "${CRECIENTE_COPIA:-./datos/crudo}:/copia:ro"]
+    entrypoint: ["bash", "/restaurar.sh"]
+
+  api:
+    build: .
+    depends_on: { datos: { condition: service_completed_successfully } }
+    environment: { CRECIENTE_BASE: "postgresql://creciente:creciente@base:5432/creciente" }
+    ports: ["127.0.0.1:8000:8000"]
+
+  web:
+    image: caddy:2-alpine
+    command: caddy file-server --root /srv --listen :8080
+    volumes: ["./web:/srv:ro"]
+    ports: ["127.0.0.1:8080:8080"]
+
+volumes:
+  datos:

@@ -1,0 +1,43 @@
+name: Pruebas
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "pruebas-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      base:
+        image: pgrouting/pgrouting:17-3.7-4.0.3
+        env: { POSTGRES_PASSWORD: pruebas, POSTGRES_DB: creciente_pruebas }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 3s --health-retries 30
+    env:
+      CRECIENTE_PRUEBAS: postgresql://postgres:pruebas@localhost:5432/creciente_pruebas
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -e ".[pruebas]"
+      - run: ruff check .
+      - run: pytest -q -rs
+  pagina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: node --test "tests/*.test.mjs"
+  docker:
+    # Levanta todo como lo haría cualquiera, con la base publicada, y le hace una pregunta.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build --wait --wait-timeout 420 api web || (docker compose logs && exit 1)
+      - run: |
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 2 "http://localhost:8000/salud"
+          curl -fsS "http://localhost:8000/punto?lon=-76.24&lat=4.085" | tee punto.json
+          grep -q '"inundado_en":\["1988","2011"\]' punto.json
+          curl -fsSI http://localhost:8080/lib/maplibre-gl.mjs | grep -i "content-type: text/javascript"

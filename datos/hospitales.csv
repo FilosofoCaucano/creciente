@@ -1,0 +1,70 @@
+codigo_reps,nombre,municipio,nivel,camas,publico,osm,posicion,lon,lat
+7602001657-01,Hospital San Vicente de Paúl,76020,1,9,si,w447130363,hospital,-75.77681,4.67621
+7603601707-01,Hospital San Vicente Ferrer,76036,1,10,si,w510335918,hospital,-76.16662,4.16982
+7604104065-01,Hospital Santa Ana de los Caballeros,76041,1,10,si,n3100442923,hospital,-75.99673,4.79857
+7605401652-01,Hospital Pío XII,76054,1,5,si,w1561291763,hospital,-76.12000,4.72600
+7610002524-01,Hospital Santa Ana,76100,1,17,si,n4241540342,hospital,-76.18417,4.34000
+7611101705-01,Hospital Divino Niño,76111,1,11,si,w344328138,hospital,-76.29604,3.91504
+7611103495-01,Fundación Hospital San José,76111,,159,no,w236009721,hospital,-76.29216,3.90630
+7611301701-01,Hospital San Bernabé,76113,1,11,si,w568514076,hospital,-76.15781,4.21306
+7612202210-01,Hospital Santander,76122,1,21,si,w310597375,hospital,-75.82342,4.33131
+7612601703-01,Hospital San Jorge,76126,1,11,si,n14204387278,hospital,-76.48196,3.93132
+7613003709-01,Hospital Local de Candelaria,76130,1,16,si,n9382649467,hospital,-76.34850,3.41169
+7614700037-23,Clínica Comfandi Cartago,76147,,37,no,r10817821,hospital,-75.92521,4.75979
+7614700672-10,IPS del Municipio de Cartago,76147,1,22,si,w108231663,hospital,-75.90241,4.75193
+7614703715-02,Hospital San Juan de Dios de Cartago,76147,,80,no,w575720026,hospital,-75.90316,4.75159
+7623303228-01,Hospital José Rufino Vivas,76233,1,11,si,n703168220,pueblo,-76.68940,3.65816
+7624301653-01,Hospital San Rafael de El Águila,76243,1,8,si,n457403147,pueblo,-76.04216,4.90784
+7624602104-01,Hospital Santa Catalina,76246,1,12,si,n13468689949,hospital,-76.22259,4.75993
+7624804722-01,Hospital San Rafael de El Cerrito,76248,1,18,si,w1024015667,hospital,-76.31453,3.68853
+7625001649-01,Hospital Santa Lucía,76250,1,7,si,w1327956571,hospital,-76.23900,4.51110
+7627501751-01,Hospital Benjamín Barney Gasca,76275,1,23,si,n4728698694,hospital,-76.22640,3.32172
+7630602525-01,Hospital del Rosario,76306,1,9,si,n703168242,pueblo,-76.26880,3.72370
+7631802027-01,Hospital San Roque de Guacarí,76318,1,8,si,w236349236,hospital,-76.33550,3.76489
+7636403795-01,Hospital Piloto de Jamundí,76364,1,32,si,r7375366,hospital,-76.54433,3.25722
+7637701768-01,Hospital Santa Margarita,76377,1,10,si,n4192511008,hospital,-76.56924,3.65126
+7640001655-01,Hospital Gonzalo Contreras,76400,1,11,si,w674543456,hospital,-76.10296,4.53714
+7640301647-01,Hospital Nuestra Señora de los Santos,76403,1,9,si,w676888723,hospital,-76.03799,4.52537
+7649701650-01,Hospital Local de Obando,76497,1,10,si,w706452619,hospital,-75.97331,4.57767
+7652002273-01,Clínica Palmira,76520,,83,no,n4418395090,hospital,-76.30128,3.52895
+7652003029-49,Hospital Raúl Orejuela Bueno,76520,1,90,si,w615073077,hospital,-76.29843,3.53636
+7652009397-01,Clínica Palma Real,76520,,85,no,w552954227,hospital,-76.29750,3.54027
+7656304082-01,Hospital San Roque de Pradera,76563,1,15,si,w447107733,hospital,-76.24527,3.41736
+7660602126-01,Hospital San José de Restrepo,76606,1,7,si,n703168240,pueblo,-76.52225,3.82201
+7661601689-01,Hospital Kennedy,76616,1,8,si,n14209925648,hospital,-76.28825,4.15733
+7662201709-01,Hospital Departamental San Antonio,76622,2,35,si,n2362600645,hospital,-76.15211,4.40462
+7667001675-01,Hospital Ulpiano Tascón Quintero,76670,1,7,si,w509345707,hospital,-76.22778,3.99386
+7673604710-01,Hospital Departamental Centenario,76736,2,30,si,n4789273025,hospital,-75.92815,4.26886
+7682302201-01,Hospital Sagrada Familia,76823,1,8,si,n703168266,pueblo,-76.08240,4.60893
+7682803293-01,Hospital Santa Cruz,76828,1,7,si,n14209820214,hospital,-76.31988,4.21533
+7683401708-01,Hospital Rubén Cruz Vélez,76834,1,34,si,w577266335,hospital,-76.20309,4.09209
+7683404652-01,Hospital Departamental Tomás Uribe Uribe,76834,2,205,si,w109287204,hospital,-76.18809,4.08194
+7683405751-01,Clínica San Francisco,76834,,92,no,w576483087,hospital,-76.19045,4.08371
+7683406527-03,Clínica Mariángel,76834,,209,no,w267281485,hospital,-76.18535,4.08354
+7684503265-01,Hospital Pedro Sáenz Díaz,76845,1,7,si,w910554129,hospital,-75.73548,4.70167
+7686301656-01,Hospital Henry Valencia Orozco,76863,1,9,si,n703168265,pueblo,-76.19970,4.57479
+7686904128-01,Hospital Francineth Sánchez Hurtado,76869,1,8,si,n703168241,pueblo,-76.44289,3.70040
+7689001767-01,Hospital Local de Yotoco,76890,1,6,si,w239020181,hospital,-76.38491,3.86165
+7689204073-01,Hospital La Buena Esperanza,76892,1,18,si,n2409031676,hospital,-76.49173,3.58149
+7689504656-01,Hospital Departamental San Rafael de Zarzal,76895,2,38,si,w507831538,hospital,-76.07217,4.39001
+7610906768-01,Hospital Luis Ablanque de la Plata,76109,1,12,si,w1424644988,hospital,-77.02062,3.87965
+7610906768-21,Hospital Distrital Luis Ablanque de la Plata,76109,1,85,si,n8060549949,hospital,-77.06486,3.88223
+7610907843-01,Clínica Santa Sofía del Pacífico,76109,,150,no,w935940713,hospital,-77.02010,3.88052
+7600101111-16,Clínica Imbanaco,76001,,344,no,r6116628,hospital,-76.54528,3.42632
+7600101125-01,Clínica Nuestra Señora de los Remedios,76001,,274,no,r17271481,hospital,-76.52254,3.46309
+7600102541-01,Fundación Clínica Infantil Club Noel,76001,,95,no,r17687295,hospital,-76.53817,3.43990
+7600102870-01,Fundación Valle del Lili,76001,,497,no,r11336544,hospital,-76.52611,3.37274
+7600103066-01,Clínica de Occidente,76001,,244,no,r6135876,hospital,-76.52999,3.46035
+7600103715-01,Hospital San Juan de Dios de Cali,76001,,163,no,r8108764,hospital,-76.52796,3.45500
+7600103799-01,Hospital Universitario del Valle,76001,3,494,si,r6073629,hospital,-76.54533,3.43011
+7600103954-01,Hospital Departamental Mario Correa Rengifo,76001,2,88,si,r7416528,hospital,-76.55796,3.38709
+7600103956-01,Hospital Joaquín Paz Borrero,76001,1,28,si,n1230829026,hospital,-76.48221,3.46527
+7600103957-01,Hospital Carlos Holmes Trujillo,76001,1,60,si,w563569237,hospital,-76.49410,3.41873
+7600103958-01,Hospital Primitivo Iglesias,76001,1,16,si,w573260155,hospital,-76.51012,3.44307
+7600103959-01,Hospital Cañaveralejo,76001,1,0,si,r6063240,hospital,-76.54341,3.44502
+7600105115-01,Hospital Isaías Duarte Cancino,76001,2,68,si,r8708541,hospital,-76.48559,3.41177
+7600102523-01,Hospital Carlos Carmona Montoya,76001,1,17,si,r10561815,hospital,-76.51468,3.40977
+7600104064-27,Clínica Rey David,76001,,193,no,r6203247,hospital,-76.53845,3.42708
+7600110360-01,Clínica Nueva Rafael Uribe Uribe,76001,,115,no,r8709115,hospital,-76.52463,3.46719
+7600109837-01,Clínica DESA,76001,,219,no,w408655779,hospital,-76.54226,3.42285
+7600104336-01,Clínica Sebastián de Belalcázar,76001,,72,no,w626953471,hospital,-76.53719,3.45482

@@ -1,0 +1,35 @@
+name: Mapa de QGIS
+# Arma el proyecto y el mapa A3 con QGIS de verdad, y comprueba que QGIS sepa leer la API.
+on:
+  push: { branches: [main], paths: ["qgis/**", "api/**", ".github/workflows/mapa.yml"] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: curl -fL --retry 3 -o qgis/creciente.gpkg https://github.com/FilosofoCaucano/creciente/releases/latest/download/creciente.gpkg
+      - name: Letras de la página en TTF
+        run: |
+          pip install -q fonttools brotli
+          python - <<'PY'
+          from fontTools.ttLib import TTFont
+          for origen, destino in (("rubik-800", "titulo"), ("atkinson-hyperlegible-next-latin-400-normal", "texto")):
+              letra = TTFont(f"web/letras/{origen}.woff2")
+              letra.flavor = None
+              letra.save(f"{destino}.ttf")
+          PY
+      - name: Armar el proyecto y el mapa
+        run: docker run --rm -v "$PWD:/w" -w /w qgis/qgis:ltr python3 qgis/hacer_proyecto.py titulo.ttf texto.ttf
+      - uses: actions/upload-artifact@v5
+        with:
+          name: mapa
+          path: |
+            qgis/creciente.qgz
+            docs/mapa.pdf
+            docs/mapa.png
+      - name: Leer la API desde QGIS
+        run: |
+          docker compose up -d --build --wait --wait-timeout 420 api
+          docker run --rm --network host -v "$PWD:/w" -w /w qgis/qgis:ltr python3 tests/qgis_lee_la_api.py http://localhost:8000

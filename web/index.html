@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creciente: hasta dónde llegó el agua en el Valle del Cauca</title>
+<meta name="description" content="Si el agua vuelve hasta donde ya llegó, ¿qué queda debajo y quién se queda sin camino al hospital? Seis inundaciones del IDEAM sobre el Valle del Cauca de hoy.">
+<meta name="theme-color" content="#F4EFE2">
+<meta property="og:title" content="Creciente: hasta dónde llegó el agua en el Valle del Cauca">
+<meta property="og:description" content="Seis inundaciones reales sobre la gente, los colegios y las vías de hoy. Toca el mapa y mira tu camino al hospital, con agua y sin agua.">
+<meta property="og:image" content="https://filosofocaucano.github.io/creciente/portada.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="letras/rubik-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="todo">
+  <section class="panel" id="panel" aria-label="Datos">
+    <header class="cabeza">
+      <h1><svg viewBox="0 0 64 40" aria-hidden="true"><use href="icono.svg#ondas"/></svg>Creciente</h1>
+      <nav class="idiomas" aria-label="Idioma">
+        <button type="button" data-idioma="es" lang="es">ES</button><button type="button" data-idioma="en" lang="en">EN</button><button type="button" data-idioma="pt" lang="pt">PT</button>
+      </nav>
+    </header>
+    <p class="pregunta" data-t>Si el agua vuelve hasta donde ya llegó, ¿qué queda debajo y quién se queda sin camino al hospital?</p>
+
+    <div class="vistas" role="tablist">
+      <button type="button" role="tab" id="tab-agua" aria-controls="vista-agua" aria-selected="true" data-t>Hasta dónde llegó</button>
+      <button type="button" role="tab" id="tab-viaje" aria-controls="vista-viaje" aria-selected="false" data-t>Camino al hospital</button>
+    </div>
+
+    <label class="elegir"><span data-t>Municipio</span>
+      <select id="municipio"></select>
+    </label>
+
+    <div id="aqui" class="aqui" hidden aria-live="polite"></div>
+
+    <div id="vista-agua" role="tabpanel" aria-labelledby="tab-agua">
+      <div class="barras" id="barras" role="group"></div>
+      <p class="nota" id="nota-barras"></p>
+      <dl class="cifras" id="cifras-agua"></dl>
+      <h2 id="titulo-lista"></h2>
+      <ol class="lista" id="lista-agua"></ol>
+    </div>
+
+    <div id="vista-viaje" role="tabpanel" aria-labelledby="tab-viaje" hidden>
+      <div class="dos" role="group" id="escenario">
+        <button type="button" data-escenario="0" aria-pressed="false" data-t>Un día normal</button>
+        <button type="button" data-escenario="1" aria-pressed="true" data-t>Si vuelve el agua de 2011</button>
+      </div>
+      <p class="resumen" id="resumen-viaje"></p>
+      <dl class="cifras" id="cifras-viaje"></dl>
+      <h2 id="titulo-viaje"></h2>
+      <ol class="lista" id="lista-viaje"></ol>
+    </div>
+
+    <footer>
+      <button type="button" class="enlace" id="abrir-metodo" data-t>Cómo se hizo y qué no dice</button>
+      <a href="https://github.com/FilosofoCaucano/creciente" data-t>Código en GitHub</a>
+      <a href="https://github.com/FilosofoCaucano">Willian David Correa</a>
+    </footer>
+  </section>
+
+  <div class="mapa">
+    <div id="mapa" role="region" aria-label="Mapa"></div>
+    <div class="leyenda" id="leyenda"></div>
+    <p class="pista" id="pista" data-t>Toca cualquier punto del mapa</p>
+    <p class="falla" id="falla" hidden></p>
+  </div>
+</main>
+
+<dialog id="metodo" aria-labelledby="titulo-metodo">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <h2 id="titulo-metodo" data-t>Cómo se hizo y qué no dice</h2>
+  <h3 data-t>No es un pronóstico</h3>
+  <p data-t>Muestra hasta dónde llegó el agua en seis temporadas de La Niña, y pone encima la gente, los colegios y las vías de hoy. No dice cuándo ni dónde se va a inundar, y desde entonces se han hecho obras que pueden cambiar el resultado.</p>
+  <h3 data-t>No sirve para decidir sobre una casa o un lote</h3>
+  <p data-t>El IDEAM dibujó el agua a escala 1:100.000 con imágenes de satélite: el borde puede estar corrido unos 50 metros. Para eso están los estudios de riesgo de tu alcaldía y de la CVC.</p>
+  <h3 data-t>Las cifras tienen margen</h3>
+  <p id="margen-gente"></p>
+  <p id="margen-vias"></p>
+  <h3 data-t>Buenaventura va aparte</h3>
+  <p data-t>En el Pacífico el satélite ve la marea y los esteros, y no distingue eso de una inundación. Por eso las cifras del departamento no la suman. Puedes elegirla en la lista para ver las suyas.</p>
+  <h3 data-t>El camino al hospital</h3>
+  <p data-t>Es el tiempo en carro, sin trancones, hasta el hospital o la clínica con urgencias más cercano de 69 ubicados en el departamento. Si el agua cubre una vía, se da por cerrada; los puentes siguen abiertos. No cuenta hospitales de departamentos vecinos.</p>
+  <h3 data-t>De dónde salen los datos</h3>
+  <ul>
+    <li><b>IDEAM</b>: <span data-t>áreas afectadas por inundación en 1988, 2000, 2011, 2012, 2016 y 2020-2022, y línea base de agua de 2001.</span></li>
+    <li><b>DANE</b>: <span data-t>límites municipales de 2024 y directorio de sedes educativas.</span></li>
+    <li><b>MinSalud (REPS)</b>: <span data-t>hospitales con urgencias, con corte a 2022.</span></li>
+    <li><b>OpenStreetMap</b>: <span data-t>vías y ubicación de los hospitales, bajo licencia ODbL.</span></li>
+    <li><b>WorldPop</b>: <span data-t>población estimada para 2025 en celdas de 100 metros.</span></li>
+  </ul>
+  <p><a href="https://github.com/FilosofoCaucano/creciente/blob/main/docs/metodo.md" data-t>El método completo, con las pruebas</a></p>
+</dialog>
+
+<script src="lib/pmtiles.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

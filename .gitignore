@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+datos/crudo/
+# Pesan: van en la versión publicada (Releases) y tests/traer_datos.sh los baja.
+web/datos/*.pmtiles
+web/datos/*.bin.gz
+*.gpkg-wal
+*.gpkg-shm
+*.qgz~
