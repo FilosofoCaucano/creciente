@@ -14,6 +14,7 @@ insert into nodo
 select distinct on (id) id, geom
 from (select origen as id, st_startpoint(geom) as geom from via
       union all select destino, st_endpoint(geom) from via) n;
+create index if not exists nodo_geom on nodo using gist (geom);
 
 insert into via_mojada
 select v.id, m.evento_id, sum(st_length(st_intersection(v.geom, m.geom)))
