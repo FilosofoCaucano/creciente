@@ -2,3 +2,6 @@
 *.pbf binary
 *.woff2 binary
 *.gz binary
+# Para que GitHub cuente solo el código propio, y el SQL también.
+web/lib/** linguist-vendored
+*.sql linguist-detectable
